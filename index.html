@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101322">
+  <title>DidYouKnow? — Trivia</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="DidYouKnow home">DidYouKnow<span>?</span></a>
+      <p class="tagline"></p>
+    </header>
+
+    <section id="home-screen" class="screen home-screen">
+      <div class="intro-row">
+        <div>
+          <p class="eyebrow">THE DAILY BRAIN BOOST</p>
+          <h1>Ready to test<br>what you know?</h1>
+          <p class="intro-copy">Pick a topic, choose your level, and see how far your knowledge takes you.</p>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <div class="section-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>Choose a category</h2>
+            <p>What are you curious about?</p>
+          </div>
+        </div>
+        <div id="categories" class="category-grid" aria-label="Quiz categories"></div>
+      </div>
+
+      <div class="setup-section compact-section">
+        <div class="section-heading">
+          <span class="step-number">02</span>
+          <div>
+            <h2>Set your difficulty</h2>
+            <p>How challenging should it be?</p>
+          </div>
+        </div>
+        <div id="difficulties" class="choice-row" aria-label="Difficulty">
+          <button class="choice-button selected" data-level="easy" type="button">Easy</button>
+          <button class="choice-button" data-level="medium" type="button">Medium</button>
+          <button class="choice-button" data-level="hard" type="button">Hard</button>
+        </div>
+      </div>
+
+      <div class="setup-section compact-section">
+        <div class="section-heading">
+          <span class="step-number">03</span>
+          <div>
+            <h2>Number of questions</h2>
+            <p>Choose your quiz length.</p>
+          </div>
+        </div>
+        <div id="question-count" class="choice-row" aria-label="Number of questions">
+          <button class="choice-button count-button" data-count="5" type="button">5 questions</button>
+          <button class="choice-button count-button selected" data-count="10" type="button">10 questions</button>
+          <button class="choice-button count-button" data-count="15" type="button">15 questions</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-button" type="button">Start the quiz <span aria-hidden="true">→</span></button>
+      <p class="small-note">180 questions · 6 categories · 3 difficulty levels</p>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen" hidden>
+      <div class="quiz-topline">
+        <span id="quiz-category" class="pill-label">SCIENCE</span>
+        <button id="quit-btn" class="text-button" type="button">Exit quiz</button>
+      </div>
+      <div class="progress-meta">
+        <span id="progress">Question 1 of 10</span>
+        <span id="score-live">0 points</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="question-panel">
+        <p class="eyebrow">YOUR QUESTION</p>
+        <h2 id="question">Question text appears here</h2>
+        <div id="answers" class="answer-grid"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </div>
+      <button id="next-btn" class="primary-button" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="result-screen" class="screen result-screen" hidden>
+      <p class="eyebrow">QUIZ COMPLETE</p>
+      <h1 id="result-heading">Nicely done!</h1>
+      <p id="final-score" class="result-score">You scored 8 out of 10.</p>
+      <div class="result-stat-grid">
+        <div class="result-stat">
+          <strong id="percentage">80%</strong>
+          <span>Accuracy</span>
+        </div>
+        <div class="result-stat">
+          <strong id="correct-count">8</strong>
+          <span>Correct answers</span>
+        </div>
+      </div>
+      <p id="result-message" class="result-message">Keep that curiosity going.</p>
+      <button id="restart-btn" class="primary-button" type="button">Play again <span aria-hidden="true">↻</span></button>
+      <button id="home-btn" class="secondary-button" type="button">Back to categories</button>
+    </section>
+
+    <footer class="site-footer">
+      <span></span>
+      <span></span>
+    </footer>
+  </main>
+</body>
+</html>
